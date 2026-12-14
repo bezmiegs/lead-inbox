@@ -46,6 +46,37 @@ input, select, textarea { font-size: 16px; }
 .field::placeholder { color: #94a3b8; }
 .field:focus { outline: none; border-color: #00803f; box-shadow: 0 0 0 3px rgb(61 220 132 / .25); }
 .field[aria-invalid="true"] { border-color: #e11d48; box-shadow: 0 0 0 3px rgb(225 29 72 / .1); }
+
+/* Dark inputs for the glass card on the form */
+.field-dark {
+  background: rgb(255 255 255 / .04);
+  border-color: rgb(255 255 255 / .12);
+  color: #fff;
+}
+.field-dark::placeholder { color: rgb(255 255 255 / .35); }
+.field-dark:hover { border-color: rgb(255 255 255 / .22); }
+.field-dark:focus { border-color: #3ddc84; box-shadow: 0 0 0 3px rgb(61 220 132 / .2); }
+.field-dark[aria-invalid="true"] { border-color: #fb7185; box-shadow: 0 0 0 3px rgb(251 113 133 / .15); }
+.field-dark option { background: #111; color: #fff; }
+.field-dark:invalid, select.field-dark:has(option[value=""]:checked) { color: rgb(255 255 255 / .45); }
+
+/* Lime button that lights up on hover, like the Sharpify CTA */
+.btn-glow { transition: background-color .2s, box-shadow .25s, transform .2s; }
+.btn-glow:hover, .btn-glow:focus-visible {
+  background-color: #4ff096;
+  box-shadow: 0 0 28px rgb(61 220 132 / .45), 0 0 2px rgb(61 220 132 / .9);
+  transform: translateY(-1px);
+}
+.btn-glow:active { transform: translateY(0); box-shadow: 0 0 18px rgb(61 220 132 / .5); }
+}
+
+/* Fresh hot lead: red pulse whose strength (--glow, 1 → 0) fades over 30 min */
+.glow-red {
+  animation: redPulse 1.6s ease-in-out infinite;
+}
+@keyframes redPulse {
+  0%, 100% { box-shadow: 0 0 calc(8px * var(--glow, 1)) rgb(244 63 94 / calc(.35 * var(--glow, 1))); }
+  50% { box-shadow: 0 0 calc(30px * var(--glow, 1)) rgb(244 63 94 / calc(.75 * var(--glow, 1))); }
 }
 
 .live-dot { position: relative; }

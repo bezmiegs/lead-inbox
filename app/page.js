@@ -12,14 +12,20 @@ const BENEFITS = [
   { icon: CalendarCheck, title: "Konkrēts plāns", text: "Pēc sarunas saņem 3 nākamos soļus, ko vari sākt jau šonedēļ." },
 ];
 
+const STEPS = [
+  ["01", "Aizpildi formu", "1 minūte"],
+  ["02", "Mēs piezvanām", "15 minūšu laikā"],
+  ["03", "Saņem plānu", "30 minūšu sarunā"],
+];
+
 function Field({ id, label, hint, error, children }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-slate-900">
-        {label} {hint && <span className="font-normal text-slate-400">{hint}</span>}
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-white/90">
+        {label} {hint && <span className="font-normal text-white/40">{hint}</span>}
       </label>
       {children}
-      {error && <p className="mt-1.5 text-sm font-medium text-rose-600">{error}</p>}
+      {error && <p className="mt-1.5 text-sm font-medium text-rose-400">{error}</p>}
     </div>
   );
 }
@@ -85,23 +91,36 @@ export default function LeadForm() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-10 hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:block">
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Kā tas notiek</p>
+            <ol className="mt-4 grid grid-cols-3 gap-4">
+              {STEPS.map(([n, title, time]) => (
+                <li key={n}>
+                  <span className="text-xs font-semibold text-lime">{n}</span>
+                  <p className="mt-1 font-semibold leading-snug text-white">{title}</p>
+                  <p className="text-sm text-white/50">{time}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </section>
 
         {/* Form card */}
-        <section className="rounded-2xl border border-white/10 bg-white p-5 shadow-[0_0_0_1px_rgb(255_255_255/0.06)] sm:p-8">
+        <section className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-8">
           {state === "done" ? (
             <div className="fade-in py-6 text-center" role="status" aria-live="polite">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime/15 text-lime">
                 <Check className="h-7 w-7" strokeWidth={2} />
               </span>
-              <h2 className="mt-5 text-2xl font-bold tracking-tight text-slate-950">
+              <h2 className="mt-5 text-2xl font-bold tracking-tight text-white">
                 Paldies, {form.name.split(" ")[0]}!
               </h2>
-              <p className="mx-auto mt-2 max-w-xs text-slate-600">
-                Pieteikums saņemts. Piezvanīsim uz <span className="font-semibold text-slate-900">{form.phone}</span> 15 minūšu laikā.
+              <p className="mx-auto mt-2 max-w-xs text-white/70">
+                Pieteikums saņemts. Piezvanīsim uz <span className="font-semibold text-white">{form.phone}</span> 15 minūšu laikā.
               </p>
               <button
-                className="mt-8 rounded-lg border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-900 transition-all hover:-translate-y-0.5 hover:border-slate-300"
+                className="mt-8 rounded-lg border border-white/15 px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/30"
                 onClick={() => { setForm(EMPTY); setState("idle"); }}
               >
                 Aizpildīt vēlreiz
@@ -110,8 +129,8 @@ export default function LeadForm() {
           ) : (
             <form onSubmit={submit} noValidate className="space-y-5">
               <div>
-                <h2 className="text-lg font-bold text-slate-950">Pieteikums</h2>
-                <p className="text-sm text-slate-500">Aizņem mazāk par minūti.</p>
+                <h2 className="text-lg font-bold text-white">Pieteikums</h2>
+                <p className="text-sm text-white/50">Aizņem mazāk par minūti.</p>
               </div>
 
               {/* honeypot */}
@@ -119,28 +138,28 @@ export default function LeadForm() {
                 tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
               <Field id="name" label="Vārds, uzvārds" error={errors.name}>
-                <input id="name" className="field" autoComplete="name" placeholder="Jānis Bērziņš"
+                <input id="name" className="field field-dark" autoComplete="name" placeholder="Jānis Bērziņš"
                   value={form.name} onChange={set("name")} aria-invalid={!!errors.name} />
               </Field>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field id="phone" label="Telefons" error={errors.phone}>
-                  <input id="phone" type="tel" inputMode="tel" className="field" autoComplete="tel" placeholder="+371 20 000 000"
+                  <input id="phone" type="tel" inputMode="tel" className="field field-dark" autoComplete="tel" placeholder="+371 20 000 000"
                     value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone} />
                 </Field>
                 <Field id="email" label="E-pasts" error={errors.email}>
-                  <input id="email" type="email" inputMode="email" className="field" autoComplete="email" placeholder="janis@uznemums.lv"
+                  <input id="email" type="email" inputMode="email" className="field field-dark" autoComplete="email" placeholder="janis@uznemums.lv"
                     value={form.email} onChange={set("email")} aria-invalid={!!errors.email} />
                 </Field>
               </div>
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <Field id="company" label="Uzņēmums" hint="(ja ir)">
-                  <input id="company" className="field" autoComplete="organization" placeholder="SIA Piemērs"
+                  <input id="company" className="field field-dark" autoComplete="organization" placeholder="SIA Piemērs"
                     value={form.company} onChange={set("company")} />
                 </Field>
                 <Field id="industry" label="Nozare" error={errors.industry}>
-                  <select id="industry" className="field" value={form.industry} onChange={set("industry")} aria-invalid={!!errors.industry}>
+                  <select id="industry" className="field field-dark" value={form.industry} onChange={set("industry")} aria-invalid={!!errors.industry}>
                     <option value="" disabled>Izvēlies</option>
                     {INDUSTRIES.map((i) => <option key={i}>{i}</option>)}
                   </select>
@@ -148,38 +167,38 @@ export default function LeadForm() {
               </div>
 
               <fieldset>
-                <legend className="mb-1.5 text-sm font-semibold text-slate-900">Mēneša apgrozījums</legend>
+                <legend className="mb-1.5 text-sm font-semibold text-white/90">Mēneša apgrozījums</legend>
                 <div id="revenue" tabIndex={-1} className="grid grid-cols-3 gap-2">
                   {REVENUES.map((r) => (
                     <label key={r} className="relative cursor-pointer" title={r}>
                       <input type="radio" name="revenue" value={r} checked={form.revenue === r}
                         onChange={set("revenue")} className="peer sr-only" />
-                      <span className="flex h-full items-center justify-center rounded-lg border border-slate-200/80 px-2 py-3 text-center text-sm font-medium text-slate-700 transition-all hover:-translate-y-0.5 hover:border-slate-300 peer-checked:border-brand-600 peer-checked:bg-brand-50 peer-checked:text-brand-700 peer-checked:ring-1 peer-checked:ring-brand-600 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600">
+                      <span className="flex h-full items-center justify-center rounded-lg border border-white/12 bg-white/[0.03] px-2 py-3 text-center text-sm font-medium text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/25 peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-checked:ring-1 peer-checked:ring-lime peer-focus-visible:ring-2 peer-focus-visible:ring-lime">
                         {REVENUE_SHORT[r] || r}
                       </span>
                     </label>
                   ))}
                 </div>
-                {errors.revenue && <p className="mt-1.5 text-sm font-medium text-rose-600">{errors.revenue}</p>}
+                {errors.revenue && <p className="mt-1.5 text-sm font-medium text-rose-400">{errors.revenue}</p>}
               </fieldset>
 
               <Field id="goal" label="Ko vēlies sasniegt?" error={errors.goal}>
-                <textarea id="goal" rows={4} className="field resize-y" maxLength={1000}
+                <textarea id="goal" rows={4} className="field field-dark resize-y" maxLength={1000}
                   placeholder="Piem.: divkāršot pieteikumus no mājaslapas līdz vasarai"
                   value={form.goal} onChange={set("goal")} aria-invalid={!!errors.goal} />
               </Field>
 
               {state === "error" && (
-                <p className="rounded-lg bg-rose-50 px-3 py-2.5 text-sm font-medium text-rose-700">
+                <p className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-sm font-medium text-rose-300">
                   Neizdevās nosūtīt. Pārbaudi internetu un mēģini vēlreiz.
                 </p>
               )}
 
               <button type="submit" disabled={state === "sending"}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-lime px-5 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-lime-dark disabled:opacity-60 disabled:hover:translate-y-0">
+                className="btn-glow group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-lime px-5 py-3.5 font-bold text-ink disabled:pointer-events-none disabled:opacity-60">
                 {state === "sending" ? "Sūta…" : <>Nosūtīt pieteikumu <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>}
               </button>
-              <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
+              <p className="flex items-center justify-center gap-1.5 text-xs text-white/40">
                 <Lock className="h-3.5 w-3.5" /> Dati tiek izmantoti tikai, lai sazinātos ar tevi
               </p>
             </form>

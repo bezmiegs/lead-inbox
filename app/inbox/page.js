@@ -6,6 +6,7 @@ import { REVENUE_SHORT, SCORES, STATUSES } from "@/lib/constants";
 
 const POLL_MS = 5000;
 const OVERDUE_MIN = 5;
+const HOT_WINDOW_MIN = 30; // fresh hot leads glow red, fading to nothing over this time
 
 const SCORE_STYLE = {
   Karsts: { icon: Flame, badge: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-500" },
@@ -65,7 +66,7 @@ function PinScreen({ onOk }) {
           className="field mt-5 text-center text-lg tracking-[0.5em]" value={pin} onChange={(e) => setPin(e.target.value)} />
         {error && <p className="mt-2 text-sm font-medium text-rose-600">{error}</p>}
         <button disabled={busy || !pin}
-          className="mt-4 w-full rounded-lg bg-lime px-4 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0">
+          className="btn-glow mt-4 w-full rounded-lg bg-lime px-4 py-3.5 font-bold text-ink disabled:pointer-events-none disabled:opacity-50">
           {busy ? "Pārbauda…" : "Ieiet"}
         </button>
       </form>
@@ -80,12 +81,17 @@ function LeadCard({ lead, now, isNew, onStatus }) {
   const waiting = lead.status === "Jauns";
   const min = minutesBetween(created, now);
   const overdue = waiting && min >= OVERDUE_MIN;
+  // Red glow: hot, nobody has called yet, and younger than 30 min. Strength fades 1 → 0.
+  const ageMin = Math.max(0, (now - created) / 60000);
+  const hotFresh = lead.ai_score === "Karsts" && waiting && ageMin < HOT_WINDOW_MIN;
+  const glow = hotFresh ? Math.max(0.12, 1 - ageMin / HOT_WINDOW_MIN) : 0;
   const responded = lead.status_changed_at ? minutesBetween(created, new Date(lead.status_changed_at).getTime()) : null;
   const s = SCORE_STYLE[lead.ai_score];
   const ScoreIcon = s?.icon;
 
   return (
-    <article className={`fade-in relative overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 ${isNew ? "border-brand-600 ring-2 ring-lime/40" : "border-slate-200/80 hover:border-slate-300"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
+    <article style={hotFresh ? { "--glow": glow } : undefined}
+      className={`fade-in relative overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 ${hotFresh ? "glow-red border-rose-300" : isNew ? "border-brand-600 ring-2 ring-lime/40" : "border-slate-200/80 hover:border-slate-300"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
       <span className={`absolute inset-y-0 left-0 w-1 ${s ? s.bar : "bg-slate-200"}`} aria-hidden="true" />
       <div className="p-4 pl-5 sm:p-5 sm:pl-6">
         {/* Top row */}
@@ -100,7 +106,8 @@ function LeadCard({ lead, now, isNew, onStatus }) {
                 <Sparkles className="h-3.5 w-3.5 animate-pulse" /> AI vērtē…
               </span>
             )}
-            {isNew && <span className="rounded-full bg-lime px-2 py-0.5 text-ink text-[11px] font-bold uppercase tracking-wide">Jauns</span>}
+            {hotFresh && <span className="rounded-full bg-rose-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Zvani tagad</span>}
+            {isNew && !hotFresh && <span className="rounded-full bg-lime px-2 py-0.5 text-ink text-[11px] font-bold uppercase tracking-wide">Jauns</span>}
           </div>
           {waiting ? (
             <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-600"}`}
@@ -146,8 +153,8 @@ function LeadCard({ lead, now, isNew, onStatus }) {
 
         {/* Actions */}
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap sm:items-center">
-          <a href={telHref(lead.phone)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-lime px-4 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-lime-dark sm:py-2.5">
+          <a href={telHref(lead.phone)} style={hotFresh ? { "--glow": glow } : undefined}
+            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3.5 font-bold sm:py-2.5 ${hotFresh ? "glow-red bg-rose-600 text-white transition-all hover:-translate-y-0.5 hover:bg-rose-500" : "btn-glow bg-lime text-ink"}`}>
             <Phone className="h-4 w-4" /> Zvanīt <span className="hidden font-medium opacity-70 sm:inline">{lead.phone}</span>
           </a>
           <a href={`mailto:${lead.email}`} aria-label={`E-pasts ${lead.email}`}
