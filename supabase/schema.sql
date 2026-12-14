@@ -23,3 +23,7 @@ create index if not exists leads_created_at_idx on public.leads (created_at desc
 -- Row Level Security on, with no public policies: the table can only be
 -- reached from the server with the service role key, never from a browser.
 alter table public.leads enable row level security;
+
+-- New Supabase projects don't grant table access to API roles automatically.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.leads to service_role;
