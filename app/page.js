@@ -1,103 +1,129 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import { useState } from "react";
+import { INDUSTRIES, REVENUES } from "@/lib/constants";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+const EMPTY = { name: "", phone: "", email: "", company: "", industry: "", revenue: "", goal: "", website: "" };
+
+export default function LeadForm() {
+  const [form, setForm] = useState(EMPTY);
+  const [errors, setErrors] = useState({});
+  const [state, setState] = useState("idle"); // idle | sending | done | error
+
+  const set = (k) => (e) => {
+    setForm({ ...form, [k]: e.target.value });
+    if (errors[k]) setErrors({ ...errors, [k]: undefined });
+  };
+
+  async function submit(e) {
+    e.preventDefault();
+    setState("sending");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 422) {
+        setErrors(data.errors || {});
+        setState("idle");
+        return;
+      }
+      if (!res.ok) throw new Error(data.error);
+      setState("done");
+    } catch {
+      setState("error");
+    }
+  }
+
+  if (state === "done") {
+    return (
+      <main className="mx-auto max-w-lg px-5 py-16">
+        <h1 className="text-2xl font-bold">Paldies, {form.name.split(" ")[0]}!</h1>
+        <p className="mt-3 text-neutral-600">
+          Pieteikums saņemts. Darba laikā piezvanīsim 15 minūšu laikā uz {form.phone}.
+        </p>
+        <button className="btn btn-ghost mt-8" onClick={() => { setForm(EMPTY); setState("idle"); }}>
+          Aizpildīt vēlreiz
+        </button>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    );
+  }
+
+  const err = (k) => errors[k] && <p className="mt-1 text-sm font-medium">{errors[k]}</p>;
+
+  return (
+    <main className="mx-auto max-w-lg px-5 py-10 sm:py-16">
+      <h1 className="text-2xl sm:text-3xl font-bold">Bezmaksas konsultācija</h1>
+      <p className="mt-2 text-neutral-600">Aizpildi formu — piezvanīsim 15 minūšu laikā.</p>
+
+      <form onSubmit={submit} noValidate className="mt-8 space-y-5">
+        {/* honeypot */}
+        <input type="text" name="website" value={form.website} onChange={set("website")}
+          tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+        <div>
+          <label htmlFor="name" className="block text-sm font-semibold mb-1.5">Vārds, uzvārds</label>
+          <input id="name" className="field" autoComplete="name" required
+            value={form.name} onChange={set("name")} aria-invalid={!!errors.name} />
+          {err("name")}
+        </div>
+
+        <div>
+          <label htmlFor="phone" className="block text-sm font-semibold mb-1.5">Telefons</label>
+          <input id="phone" type="tel" inputMode="tel" className="field" autoComplete="tel" placeholder="+371 20 000 000" required
+            value={form.phone} onChange={set("phone")} aria-invalid={!!errors.phone} />
+          {err("phone")}
+        </div>
+
+        <div>
+          <label htmlFor="email" className="block text-sm font-semibold mb-1.5">E-pasts</label>
+          <input id="email" type="email" inputMode="email" className="field" autoComplete="email" required
+            value={form.email} onChange={set("email")} aria-invalid={!!errors.email} />
+          {err("email")}
+        </div>
+
+        <div>
+          <label htmlFor="company" className="block text-sm font-semibold mb-1.5">
+            Uzņēmums <span className="font-normal text-neutral-500">(ja ir)</span>
+          </label>
+          <input id="company" className="field" autoComplete="organization"
+            value={form.company} onChange={set("company")} />
+        </div>
+
+        <div>
+          <label htmlFor="industry" className="block text-sm font-semibold mb-1.5">Nozare</label>
+          <select id="industry" className="field" required value={form.industry} onChange={set("industry")} aria-invalid={!!errors.industry}>
+            <option value="" disabled>Izvēlies nozari</option>
+            {INDUSTRIES.map((i) => <option key={i}>{i}</option>)}
+          </select>
+          {err("industry")}
+        </div>
+
+        <div>
+          <label htmlFor="revenue" className="block text-sm font-semibold mb-1.5">Mēneša apgrozījums</label>
+          <select id="revenue" className="field" required value={form.revenue} onChange={set("revenue")} aria-invalid={!!errors.revenue}>
+            <option value="" disabled>Izvēlies</option>
+            {REVENUES.map((r) => <option key={r}>{r}</option>)}
+          </select>
+          {err("revenue")}
+        </div>
+
+        <div>
+          <label htmlFor="goal" className="block text-sm font-semibold mb-1.5">Ko vēlies sasniegt?</label>
+          <textarea id="goal" rows={4} className="field" required maxLength={1000}
+            placeholder="Piem.: divkāršot pieteikumus no mājaslapas līdz vasarai"
+            value={form.goal} onChange={set("goal")} aria-invalid={!!errors.goal} />
+          {err("goal")}
+        </div>
+
+        {state === "error" && <p className="font-medium">Neizdevās nosūtīt. Pārbaudi internetu un mēģini vēlreiz.</p>}
+
+        <button type="submit" className="btn w-full" disabled={state === "sending"}>
+          {state === "sending" ? "Sūta…" : "Nosūtīt pieteikumu"}
+        </button>
+      </form>
+    </main>
   );
 }

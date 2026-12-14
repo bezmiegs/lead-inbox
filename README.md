@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Lead Inbox
 
-## Getting Started
+Mazs rīks, kas palīdz pārdevējam zvanīt jaunam līdam pirmajam.
 
-First, run the development server:
+- **Forma** (`/`): publiska, mobilajam pielāgota pieteikuma forma.
+- **Inbox** (`/inbox`): aizsargāta ar PIN. Jaunākie līdi augšā, statusi, AI vērtējums, "Zvanīt" poga, taimeris, filtri un meklēšana. Atjaunojas ik pēc 5 sekundēm.
+- **Paziņojums**: katrs jauns līds pāris sekunžu laikā atnāk Telegram ar AI vērtējumu un pogu "Atvērt inbox".
+- **AI vērtējums**: Gemini novērtē katru līdu kā 🔥 Karsts / 🌤 Silts / ❄️ Auksts, uzraksta vienu teikumu, kāpēc, un vienu teikumu, ar ko sākt sarunu.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Kā tas strādā
+
+```
+Forma → POST /api/leads → Supabase (saglabā uzreiz)
+                        ↘ (pēc atbildes formai) Gemini vērtējums → Supabase → Telegram
+Inbox → GET /api/leads (tikai ar PIN sīkdatni), PATCH /api/leads/:id statusam
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Līds vispirms tiek saglabāts, tāpēc tas nepazūd, pat ja AI vai Telegram uz brīdi nestrādā. Tādā gadījumā paziņojums tik un tā aiziet ar atzīmi "Nav novērtēts".
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Rīki
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 15 (App Router) · Vercel · Supabase (Postgres) · Google Gemini API · Telegram Bot API · Tailwind CSS
 
-## Learn More
+## Pieņemtie lēmumi
 
-To learn more about Next.js, take a look at the following resources:
+- **Telegram** paziņojumiem: iestatīšana aizņem 5 minūtes, ziņa telefonā atnāk dažās sekundēs, un tajā var ielikt pogu uz inbox.
+- **Apgrozījums un nozare ir izvēlnes**, nevis brīvs teksts: telefonā ātrāk aizpildīt, un AI to novērtē precīzāk.
+- **Datubāzei piekļūst tikai serveris.** Supabase tabulai ir ieslēgts Row Level Security bez publiskām politikām, tāpēc no pārlūka to nevar nolasīt.
+- **PIN glabājas tikai serverī.** Pēc pareiza PIN pārlūks saņem httpOnly sīkdatni ar PIN HMAC (nevis pašu PIN). Nepareizs PIN atbildi aizkavē, lai apgrūtinātu minēšanu.
+- **AI vērtējums notiek pēc atbildes formai** (`after()`), tāpēc forma atbild uzreiz, bet paziņojums atnāk pāris sekunžu laikā.
+- **Inbox atjaunojas ar pieprasījumiem ik pēc 5 s**, nevis ar realtime: vienkāršāk un pietiekami ātri.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Palaišana
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Supabase → SQL Editor → izpildi `supabase/schema.sql`.
+2. Vercel → importē šo repozitoriju → pievieno vides mainīgos no `.env.example`.
+3. Deploy.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Lokāli: `cp .env.example .env.local`, aizpildi vērtības, `npm install`, `npm run dev`.

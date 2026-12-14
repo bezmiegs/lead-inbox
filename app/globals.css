@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: #fff; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-wrap: break-word;
 }
+
+/* iOS zooms into inputs smaller than 16px */
+input, select, textarea { font-size: 16px; }
+
+.field {
+  width: 100%;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fff;
+}
+.field:focus { outline: 2px solid #171717; outline-offset: 1px; border-color: #171717; }
+.field[aria-invalid="true"] { border-color: #171717; border-width: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 8px; padding: 12px 16px; font-weight: 600;
+  border: 1px solid #171717; background: #171717; color: #fff;
+}
+.btn:disabled { opacity: .5; }
+.btn-ghost { background: #fff; color: #171717; border-color: #d4d4d4; }
