@@ -70,6 +70,14 @@ input, select, textarea { font-size: 16px; }
 .btn-glow:active { transform: translateY(0); box-shadow: 0 0 18px rgb(61 220 132 / .5); }
 }
 
+/* "Online" badge: the whole pill breathes with a soft green ring */
+.pill-pulse { animation: pillPulse 2s ease-out infinite; }
+@keyframes pillPulse {
+  0%   { box-shadow: 0 0 0 0 rgb(61 220 132 / .45); background-color: rgb(61 220 132 / .16); }
+  70%  { box-shadow: 0 0 0 10px rgb(61 220 132 / 0); background-color: rgb(61 220 132 / .08); }
+  100% { box-shadow: 0 0 0 0 rgb(61 220 132 / 0); background-color: rgb(61 220 132 / .16); }
+}
+
 /* Fresh hot lead: red pulse whose strength (--glow, 1 → 0) fades over 30 min */
 .glow-red {
   animation: redPulse 1.6s ease-in-out infinite;

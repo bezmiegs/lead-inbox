@@ -70,7 +70,7 @@ export default function LeadForm() {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16 lg:py-20">
         {/* Pitch */}
         <section className="lg:pt-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-lime">
+          <span className="pill-pulse inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-lime">
             <span className="live-dot h-1.5 w-1.5 rounded-full bg-lime" />
             Konsultanti šobrīd tiešsaistē
           </span>
@@ -92,14 +92,14 @@ export default function LeadForm() {
             ))}
           </ul>
 
-          <div className="mt-10 hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:block">
-            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Kā tas notiek</p>
+          <div className="mt-10 hidden rounded-2xl border border-white/15 bg-white/[0.06] p-5 lg:block">
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/65">Kā tas notiek</p>
             <ol className="mt-4 grid grid-cols-3 gap-4">
               {STEPS.map(([n, title, time]) => (
                 <li key={n}>
                   <span className="text-xs font-semibold text-lime">{n}</span>
                   <p className="mt-1 font-semibold leading-snug text-white">{title}</p>
-                  <p className="text-sm text-white/50">{time}</p>
+                  <p className="text-sm text-white/75">{time}</p>
                 </li>
               ))}
             </ol>
