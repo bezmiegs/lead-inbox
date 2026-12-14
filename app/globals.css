@@ -14,13 +14,15 @@
   --color-paper: #f8fafc;
 }
 
-html { background: #161519; }
+html { background: #090909; }
 
-/* Dark hero glow, like a soft green spotlight from the top */
+/* Green light from the top-right corner fading smoothly into black */
 .glow-bg {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgb(0 102 51 / .55), transparent 70%),
-    #161519;
+  background-color: #090909;
+  background-image:
+    radial-gradient(ellipse 110% 65% at 100% 0%, rgb(27 48 32 / 1) 0%, rgb(24 43 28 / .7) 28%, rgb(19 32 21 / .35) 50%, transparent 72%),
+    linear-gradient(180deg, #0e140f 0%, #0b0e0b 40%, #090909 70%);
+  background-repeat: no-repeat;
 }
 body {
   overflow-x: hidden;
