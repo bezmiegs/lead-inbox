@@ -1,15 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --color-brand-50: #f0f9ff;
-  --color-brand-100: #e0f2fe;
-  --color-brand-600: #0284c7;
-  --color-brand-700: #0369a1;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Green accent + near-black ink */
+  --color-brand-50: #ecfdf3;
+  --color-brand-100: #d1fae5;
+  --color-brand-600: #00803f;
+  --color-brand-700: #006633;
+  --color-lime: #3ddc84;
+  --color-lime-dark: #2fc472;
+  --color-ink: #161519;
+  --color-ink-2: #111013;
   --color-paper: #f8fafc;
 }
 
-html { background: #fff; }
+html { background: #161519; }
+
+/* Dark hero glow, like a soft green spotlight from the top */
+.glow-bg {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgb(0 102 51 / .55), transparent 70%),
+    #161519;
+}
 body {
   overflow-x: hidden;
   overflow-wrap: break-word;
@@ -30,7 +42,7 @@ input, select, textarea { font-size: 16px; }
   transition: border-color .15s, box-shadow .15s;
 }
 .field::placeholder { color: #94a3b8; }
-.field:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 3px rgb(2 132 199 / .15); }
+.field:focus { outline: none; border-color: #00803f; box-shadow: 0 0 0 3px rgb(61 220 132 / .25); }
 .field[aria-invalid="true"] { border-color: #e11d48; box-shadow: 0 0 0 3px rgb(225 29 72 / .1); }
 }
 

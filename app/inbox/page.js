@@ -14,7 +14,7 @@ const SCORE_STYLE = {
 };
 
 const STATUS_DOT = {
-  "Jauns": "bg-brand-600",
+  "Jauns": "bg-lime",
   "Piezvanīts": "bg-amber-500",
   "Tikšanās norunāta": "bg-emerald-500",
   "Nav aktuāls": "bg-slate-400",
@@ -53,7 +53,7 @@ function PinScreen({ onOk }) {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center bg-paper px-4">
+    <main className="glow-bg grid min-h-screen place-items-center px-4">
       <form onSubmit={submit} className="w-full max-w-xs rounded-2xl border border-slate-200/80 bg-white p-6 text-center">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-700">
           <Lock className="h-5 w-5" strokeWidth={1.5} />
@@ -65,7 +65,7 @@ function PinScreen({ onOk }) {
           className="field mt-5 text-center text-lg tracking-[0.5em]" value={pin} onChange={(e) => setPin(e.target.value)} />
         {error && <p className="mt-2 text-sm font-medium text-rose-600">{error}</p>}
         <button disabled={busy || !pin}
-          className="mt-4 w-full rounded-lg bg-slate-950 px-4 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0">
+          className="mt-4 w-full rounded-lg bg-lime px-4 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0">
           {busy ? "Pārbauda…" : "Ieiet"}
         </button>
       </form>
@@ -85,7 +85,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
   const ScoreIcon = s?.icon;
 
   return (
-    <article className={`fade-in relative overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 ${isNew ? "border-brand-600 ring-2 ring-brand-100" : "border-slate-200/80 hover:border-slate-300"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
+    <article className={`fade-in relative overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 ${isNew ? "border-brand-600 ring-2 ring-lime/40" : "border-slate-200/80 hover:border-slate-300"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
       <span className={`absolute inset-y-0 left-0 w-1 ${s ? s.bar : "bg-slate-200"}`} aria-hidden="true" />
       <div className="p-4 pl-5 sm:p-5 sm:pl-6">
         {/* Top row */}
@@ -100,7 +100,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
                 <Sparkles className="h-3.5 w-3.5 animate-pulse" /> AI vērtē…
               </span>
             )}
-            {isNew && <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">Jauns</span>}
+            {isNew && <span className="rounded-full bg-lime px-2 py-0.5 text-ink text-[11px] font-bold uppercase tracking-wide">Jauns</span>}
           </div>
           {waiting ? (
             <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-600"}`}
@@ -147,8 +147,8 @@ function LeadCard({ lead, now, isNew, onStatus }) {
         {/* Actions */}
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap sm:items-center">
           <a href={telHref(lead.phone)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-700 sm:py-2.5">
-            <Phone className="h-4 w-4" /> Zvanīt <span className="hidden font-normal opacity-80 sm:inline">{lead.phone}</span>
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-lime px-4 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-lime-dark sm:py-2.5">
+            <Phone className="h-4 w-4" /> Zvanīt <span className="hidden font-medium opacity-70 sm:inline">{lead.phone}</span>
           </a>
           <a href={`mailto:${lead.email}`} aria-label={`E-pasts ${lead.email}`}
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3.5 font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-slate-300 sm:py-2.5">
@@ -171,7 +171,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
 function Chip({ active, onClick, children }) {
   return (
     <button onClick={onClick}
-      className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${active ? "border-slate-950 bg-slate-950 text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"}`}>
+      className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${active ? "border-ink bg-ink text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"}`}>
       {children}
     </button>
   );
@@ -275,17 +275,17 @@ export default function Inbox() {
 
   return (
     <main className="min-h-screen bg-paper">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-white/10 bg-ink/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-950">Lead Inbox</h1>
-            <p className="flex items-center gap-1.5 text-xs text-slate-500">
-              <span className={`live-dot h-1.5 w-1.5 rounded-full ${error ? "bg-rose-500" : "bg-emerald-500"}`} />
+            <h1 className="text-lg font-bold tracking-tight text-white">Lead Inbox</h1>
+            <p className="flex items-center gap-1.5 text-xs text-white/60">
+              <span className={`live-dot h-1.5 w-1.5 rounded-full ${error ? "bg-rose-500" : "bg-lime"}`} />
               {error ? error : `Tiešsaistē · atjaunots pirms ${syncAgo ?? 0} s`}
             </p>
           </div>
           <button onClick={logout} aria-label="Iziet"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-300">
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2.5 text-sm font-medium text-white/80 hover:border-white/30 hover:text-white">
             <LogOut className="h-4 w-4" /> <span className="hidden sm:inline">Iziet</span>
           </button>
         </div>
@@ -295,7 +295,7 @@ export default function Inbox() {
         {/* Stats */}
         <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {[
-            { label: "Gaida zvanu", value: stats.waiting, accent: stats.waiting ? "text-brand-600" : "text-slate-950" },
+            { label: "Gaida zvanu", value: stats.waiting, accent: stats.waiting ? "text-brand-700" : "text-slate-950" },
             { label: "Karstie", value: stats.hot, accent: stats.hot ? "text-rose-600" : "text-slate-950" },
             { label: "Šodien", value: stats.today, accent: "text-slate-950" },
             { label: "Vid. reakcija", value: stats.avg === null ? "–" : ago(stats.avg), accent: "text-slate-950" },

@@ -60,27 +60,27 @@ export default function LeadForm() {
   }
 
   return (
-    <main className="min-h-screen bg-paper">
+    <main className="glow-bg min-h-screen">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-16 lg:py-20">
         {/* Pitch */}
         <section className="lg:pt-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-lime">
+            <span className="live-dot h-1.5 w-1.5 rounded-full bg-lime" />
             Konsultanti šobrīd tiešsaistē
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-950 md:text-5xl">
+          <h1 className="mt-5 text-4xl font-bold leading-[1.06] tracking-tight text-white md:text-6xl">
             Bezmaksas izaugsmes konsultācija
           </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
             Pastāsti, ko gribi sasniegt. Piezvanīsim 15 minūšu laikā un pateiksim, kā to izdarīt ātrāk un lētāk.
           </p>
           <ul className="mt-8 hidden space-y-5 lg:block">
             {BENEFITS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
-                <Icon className="mt-0.5 h-6 w-6 shrink-0 text-brand-600" strokeWidth={1.5} />
+                <Icon className="mt-0.5 h-6 w-6 shrink-0 text-lime" strokeWidth={1.5} />
                 <div>
-                  <p className="font-semibold text-slate-950">{title}</p>
-                  <p className="text-sm text-slate-500">{text}</p>
+                  <p className="font-semibold text-white">{title}</p>
+                  <p className="text-sm text-white/60">{text}</p>
                 </div>
               </li>
             ))}
@@ -88,7 +88,7 @@ export default function LeadForm() {
         </section>
 
         {/* Form card */}
-        <section className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-8">
+        <section className="rounded-2xl border border-white/10 bg-white p-5 shadow-[0_0_0_1px_rgb(255_255_255/0.06)] sm:p-8">
           {state === "done" ? (
             <div className="fade-in py-6 text-center" role="status" aria-live="polite">
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-emerald-600">
@@ -149,7 +149,7 @@ export default function LeadForm() {
 
               <fieldset>
                 <legend className="mb-1.5 text-sm font-semibold text-slate-900">Mēneša apgrozījums</legend>
-                <div id="revenue" tabIndex={-1} className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+                <div id="revenue" tabIndex={-1} className="grid grid-cols-3 gap-2">
                   {REVENUES.map((r) => (
                     <label key={r} className="relative cursor-pointer" title={r}>
                       <input type="radio" name="revenue" value={r} checked={form.revenue === r}
@@ -176,7 +176,7 @@ export default function LeadForm() {
               )}
 
               <button type="submit" disabled={state === "sending"}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-5 py-3.5 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-brand-700 disabled:opacity-60 disabled:hover:translate-y-0">
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-lime px-5 py-3.5 font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-lime-dark disabled:opacity-60 disabled:hover:translate-y-0">
                 {state === "sending" ? "Sūta…" : <>Nosūtīt pieteikumu <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></>}
               </button>
               <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
@@ -190,10 +190,10 @@ export default function LeadForm() {
         <ul className="space-y-4 lg:hidden">
           {BENEFITS.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" strokeWidth={1.5} />
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-lime" strokeWidth={1.5} />
               <div>
-                <p className="font-semibold text-slate-950">{title}</p>
-                <p className="text-sm text-slate-500">{text}</p>
+                <p className="font-semibold text-white">{title}</p>
+                <p className="text-sm text-white/60">{text}</p>
               </div>
             </li>
           ))}
