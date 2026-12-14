@@ -110,7 +110,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
             {isNew && !hotFresh && <span className="rounded-full bg-lime px-2 py-0.5 text-ink text-[11px] font-bold uppercase tracking-wide">Jauns</span>}
           </div>
           {waiting ? (
-            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-rose-600 text-white" : "bg-white/[0.08] text-white/60"}`}
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "timer-pulse bg-rose-600 text-white" : "bg-white/[0.08] text-white/60"}`}
               title={new Date(lead.created_at).toLocaleString("lv-LV")}>
               <Timer className="h-3.5 w-3.5" /> {min < 1 ? "tikko" : `gaida ${ago(min)}`}
             </span>
