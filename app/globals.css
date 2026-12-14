@@ -49,16 +49,16 @@ input, select, textarea { font-size: 16px; }
 
 /* Dark inputs for the glass card on the form */
 .field-dark {
-  background: rgb(255 255 255 / .08);
-  border-color: rgb(255 255 255 / .18);
+  background: rgb(255 255 255 / .11);
+  border-color: rgb(255 255 255 / .22);
   color: #fff;
 }
-.field-dark::placeholder { color: rgb(255 255 255 / .5); }
-.field-dark:hover { border-color: rgb(255 255 255 / .28); }
+.field-dark::placeholder { color: rgb(255 255 255 / .55); }
+.field-dark:hover { border-color: rgb(255 255 255 / .32); }
 .field-dark:focus { border-color: #3ddc84; box-shadow: 0 0 0 3px rgb(61 220 132 / .2); }
 .field-dark[aria-invalid="true"] { border-color: #fb7185; box-shadow: 0 0 0 3px rgb(251 113 133 / .15); }
 .field-dark option { background: #111; color: #fff; }
-.field-dark:invalid, select.field-dark:has(option[value=""]:checked) { color: rgb(255 255 255 / .5); }
+.field-dark:invalid, select.field-dark:has(option[value=""]:checked) { color: rgb(255 255 255 / .55); }
 
 /* Lime button that lights up on hover, like the Sharpify CTA */
 .btn-glow { transition: background-color .2s, box-shadow .25s, transform .2s; }

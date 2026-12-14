@@ -173,7 +173,7 @@ export default function LeadForm() {
                     <label key={r} className="relative cursor-pointer" title={r}>
                       <input type="radio" name="revenue" value={r} checked={form.revenue === r}
                         onChange={set("revenue")} className="peer sr-only" />
-                      <span className="flex h-full items-center justify-center rounded-lg border border-white/18 bg-white/[0.06] px-2 py-3 text-center text-sm font-medium text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/30 peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-checked:ring-1 peer-checked:ring-lime peer-focus-visible:ring-2 peer-focus-visible:ring-lime">
+                      <span className="flex h-full items-center justify-center rounded-lg border border-white/22 bg-white/[0.09] px-2 py-3 text-center text-sm font-medium text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/30 peer-checked:border-lime peer-checked:bg-lime/10 peer-checked:text-lime peer-checked:ring-1 peer-checked:ring-lime peer-focus-visible:ring-2 peer-focus-visible:ring-lime">
                         {REVENUE_SHORT[r] || r}
                       </span>
                     </label>
