@@ -9,9 +9,9 @@ const OVERDUE_MIN = 5;
 const HOT_WINDOW_MIN = 30; // fresh hot leads glow red, fading to nothing over this time
 
 const SCORE_STYLE = {
-  Karsts: { icon: Flame, badge: "bg-rose-50 text-rose-700 border-rose-200", bar: "bg-rose-500" },
-  Silts: { icon: Sun, badge: "bg-amber-50 text-amber-700 border-amber-200", bar: "bg-amber-400" },
-  Auksts: { icon: Snowflake, badge: "bg-sky-50 text-sky-700 border-sky-200", bar: "bg-sky-400" },
+  Karsts: { icon: Flame, badge: "bg-rose-500/15 text-rose-300 border-rose-500/30", bar: "bg-rose-500" },
+  Silts: { icon: Sun, badge: "bg-amber-400/15 text-amber-300 border-amber-400/30", bar: "bg-amber-400" },
+  Auksts: { icon: Snowflake, badge: "bg-sky-400/15 text-sky-300 border-sky-400/30", bar: "bg-sky-400" },
 };
 
 const STATUS_DOT = {
@@ -55,16 +55,16 @@ function PinScreen({ onOk }) {
 
   return (
     <main className="glow-bg grid min-h-screen place-items-center px-4">
-      <form onSubmit={submit} className="w-full max-w-xs rounded-2xl border border-slate-200/80 bg-white p-6 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-slate-700">
+      <form onSubmit={submit} className="w-full max-w-xs rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur-sm">
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white">
           <Lock className="h-5 w-5" strokeWidth={1.5} />
         </span>
-        <h1 className="mt-4 text-xl font-bold text-slate-950">Lead Inbox</h1>
-        <p className="text-sm text-slate-500">Ievadi PIN kodu</p>
+        <h1 className="mt-4 text-xl font-bold text-white">Lead Inbox</h1>
+        <p className="text-sm text-white/50">Ievadi PIN kodu</p>
         <label htmlFor="pin" className="sr-only">PIN kods</label>
         <input id="pin" type="password" inputMode="numeric" autoComplete="current-password" autoFocus
-          className="field mt-5 text-center text-lg tracking-[0.5em]" value={pin} onChange={(e) => setPin(e.target.value)} />
-        {error && <p className="mt-2 text-sm font-medium text-rose-600">{error}</p>}
+          className="field field-dark mt-5 text-center text-lg tracking-[0.5em]" value={pin} onChange={(e) => setPin(e.target.value)} />
+        {error && <p className="mt-2 text-sm font-medium text-rose-400">{error}</p>}
         <button disabled={busy || !pin}
           className="btn-glow mt-4 w-full rounded-lg bg-lime px-4 py-3.5 font-bold text-ink disabled:pointer-events-none disabled:opacity-50">
           {busy ? "Pārbauda…" : "Ieiet"}
@@ -91,8 +91,8 @@ function LeadCard({ lead, now, isNew, onStatus }) {
 
   return (
     <article style={hotFresh ? { "--glow": glow } : undefined}
-      className={`fade-in relative overflow-hidden rounded-2xl border bg-white transition-all hover:-translate-y-0.5 ${hotFresh ? "glow-red border-rose-300" : isNew ? "border-brand-600 ring-2 ring-lime/40" : "border-slate-200/80 hover:border-slate-300"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
-      <span className={`absolute inset-y-0 left-0 w-1 ${s ? s.bar : "bg-slate-200"}`} aria-hidden="true" />
+      className={`fade-in relative overflow-hidden rounded-2xl border bg-white/[0.04] transition-all hover:-translate-y-0.5 ${hotFresh ? "glow-red border-rose-500/60" : isNew ? "border-lime/60 ring-1 ring-lime/30" : "border-white/10 hover:border-white/20"} ${lead.status === "Nav aktuāls" ? "opacity-60" : ""}`}>
+      <span className={`absolute inset-y-0 left-0 w-1 ${s ? s.bar : "bg-white/15"}`} aria-hidden="true" />
       <div className="p-4 pl-5 sm:p-5 sm:pl-6">
         {/* Top row */}
         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -102,7 +102,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
                 <ScoreIcon className="h-3.5 w-3.5" strokeWidth={2} /> {lead.ai_score}
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-500">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-white/50">
                 <Sparkles className="h-3.5 w-3.5 animate-pulse" /> AI vērtē…
               </span>
             )}
@@ -110,36 +110,36 @@ function LeadCard({ lead, now, isNew, onStatus }) {
             {isNew && !hotFresh && <span className="rounded-full bg-lime px-2 py-0.5 text-ink text-[11px] font-bold uppercase tracking-wide">Jauns</span>}
           </div>
           {waiting ? (
-            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-rose-600 text-white" : "bg-slate-100 text-slate-600"}`}
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${overdue ? "bg-rose-600 text-white" : "bg-white/[0.08] text-white/60"}`}
               title={new Date(lead.created_at).toLocaleString("lv-LV")}>
               <Timer className="h-3.5 w-3.5" /> {min < 1 ? "tikko" : `gaida ${ago(min)}`}
             </span>
           ) : (
-            <span className="text-xs text-slate-400" title={new Date(lead.created_at).toLocaleString("lv-LV")}>
+            <span className="text-xs text-white/40" title={new Date(lead.created_at).toLocaleString("lv-LV")}>
               {min < 1 ? "tikko" : `pirms ${ago(min)}`}{responded !== null && ` · reakcija ${ago(responded)}`}
             </span>
           )}
         </div>
 
-        <h2 className="mt-3 text-lg font-bold leading-tight text-slate-950">{lead.name}</h2>
-        <p className="mt-0.5 text-sm text-slate-500">
+        <h2 className="mt-3 text-lg font-bold leading-tight text-white">{lead.name}</h2>
+        <p className="mt-0.5 text-sm text-white/50">
           {[lead.company, lead.industry, `${REVENUE_SHORT[lead.revenue] || lead.revenue}/mēn.`].filter(Boolean).join(" · ")}
         </p>
 
-        <p className="mt-3 text-[15px] leading-relaxed text-slate-800">{lead.goal}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-white/85">{lead.goal}</p>
 
         {lead.ai_reason && (
-          <p className="mt-3 flex gap-2 text-sm text-slate-600">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" strokeWidth={1.5} />
+          <p className="mt-3 flex gap-2 text-sm text-white/65">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-lime" strokeWidth={1.5} />
             <span>{lead.ai_reason}</span>
           </p>
         )}
 
         {lead.ai_opener && (
-          <div className="mt-3 rounded-xl border border-slate-200/80 bg-paper p-3">
+          <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Sāc sarunu ar</p>
-              <button className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 hover:bg-white hover:text-slate-900"
+              <p className="text-xs font-semibold uppercase tracking-wide text-white/45">Sāc sarunu ar</p>
+              <button className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-white/50 hover:bg-white/10 hover:text-white"
                 onClick={() => {
                   navigator.clipboard?.writeText(lead.ai_opener);
                   setCopied(true); setTimeout(() => setCopied(false), 1500);
@@ -147,7 +147,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
                 {copied ? <><Check className="h-3.5 w-3.5" /> Nokopēts</> : <><Copy className="h-3.5 w-3.5" /> Kopēt</>}
               </button>
             </div>
-            <p className="mt-1 text-sm italic text-slate-800">“{lead.ai_opener}”</p>
+            <p className="mt-1 text-sm italic text-white/85">“{lead.ai_opener}”</p>
           </div>
         )}
 
@@ -158,18 +158,18 @@ function LeadCard({ lead, now, isNew, onStatus }) {
             <Phone className="h-4 w-4" /> Zvanīt <span className="hidden font-medium opacity-70 sm:inline">{lead.phone}</span>
           </a>
           <a href={`mailto:${lead.email}`} aria-label={`E-pasts ${lead.email}`}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-3.5 font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-slate-300 sm:py-2.5">
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-3.5 font-semibold text-white/85 transition-all hover:-translate-y-0.5 hover:border-white/30 sm:py-2.5">
             <Mail className="h-4 w-4" /> <span className="hidden sm:inline">E-pasts</span>
           </a>
           <div className="relative col-span-2 sm:ml-auto sm:min-w-[210px]">
             <span className={`pointer-events-none absolute left-3.5 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full ${STATUS_DOT[lead.status]}`} />
-            <select aria-label="Statuss" className="field py-3 pl-8 font-medium sm:py-2.5"
+            <select aria-label="Statuss" className="field field-dark py-3 pl-8 font-medium sm:py-2.5"
               value={lead.status} onChange={(e) => onStatus(lead.id, e.target.value)}>
               {STATUSES.map((st) => <option key={st}>{st}</option>)}
             </select>
           </div>
         </div>
-        <p className="mt-2 text-xs text-slate-400 sm:hidden">{lead.phone} · {lead.email}</p>
+        <p className="mt-2 text-xs text-white/40 sm:hidden">{lead.phone} · {lead.email}</p>
       </div>
     </article>
   );
@@ -178,7 +178,7 @@ function LeadCard({ lead, now, isNew, onStatus }) {
 function Chip({ active, onClick, children }) {
   return (
     <button onClick={onClick}
-      className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${active ? "border-ink bg-ink text-white" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"}`}>
+      className={`shrink-0 rounded-full border px-3 py-2 text-sm font-medium transition-colors ${active ? "border-lime bg-lime text-ink" : "border-white/12 bg-white/[0.05] text-white/80 hover:border-white/25"}`}>
       {children}
     </button>
   );
@@ -275,13 +275,13 @@ export default function Inbox() {
     return c;
   }, [leads]);
 
-  if (auth === "checking") return <main className="grid min-h-screen place-items-center bg-paper text-slate-400">Ielādē…</main>;
+  if (auth === "checking") return <main className="glow-bg grid min-h-screen place-items-center text-white/50">Ielādē…</main>;
   if (auth === "no") return <PinScreen onOk={load} />;
 
   const syncAgo = lastSync ? Math.max(0, Math.floor((now - lastSync) / 1000)) : null;
 
   return (
-    <main className="min-h-screen bg-paper">
+    <main className="glow-bg min-h-screen">
       <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0e140f]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
           <div>
@@ -302,14 +302,14 @@ export default function Inbox() {
         {/* Stats */}
         <section className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
           {[
-            { label: "Gaida zvanu", value: stats.waiting, accent: stats.waiting ? "text-brand-700" : "text-slate-950" },
-            { label: "Karstie", value: stats.hot, accent: stats.hot ? "text-rose-600" : "text-slate-950" },
-            { label: "Šodien", value: stats.today, accent: "text-slate-950" },
-            { label: "Vid. reakcija", value: stats.avg === null ? "–" : ago(stats.avg), accent: "text-slate-950" },
+            { label: "Gaida zvanu", value: stats.waiting, accent: stats.waiting ? "text-lime" : "text-white" },
+            { label: "Karstie", value: stats.hot, accent: stats.hot ? "text-rose-400" : "text-white" },
+            { label: "Šodien", value: stats.today, accent: "text-white" },
+            { label: "Vid. reakcija", value: stats.avg === null ? "–" : ago(stats.avg), accent: "text-white" },
           ].map((t) => (
-            <div key={t.label} className="rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4">
+            <div key={t.label} className="rounded-xl border border-white/10 bg-white/[0.04] p-3 sm:p-4">
               <p className={`text-2xl font-extrabold tracking-tight ${t.accent}`}>{t.value}</p>
-              <p className="text-xs text-slate-500">{t.label}</p>
+              <p className="text-xs text-white/50">{t.label}</p>
             </div>
           ))}
         </section>
@@ -317,8 +317,8 @@ export default function Inbox() {
         {/* Filters */}
         <section className="mt-5 space-y-2.5">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input type="search" className="field pl-10" placeholder="Meklēt: vārds, uzņēmums, telefons…"
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+            <input type="search" className="field field-dark pl-10" placeholder="Meklēt: vārds, uzņēmums, telefons…"
               value={q} onChange={(e) => setQ(e.target.value)} />
           </div>
           <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -344,9 +344,9 @@ export default function Inbox() {
         {/* List */}
         <section className="mt-5 space-y-3">
           {shown.length === 0 && (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <p className="font-semibold text-slate-900">{leads.length ? "Nekas neatbilst filtriem" : "Vēl nav neviena līda"}</p>
-              <p className="mt-1 text-sm text-slate-500">
+            <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-10 text-center">
+              <p className="font-semibold text-white">{leads.length ? "Nekas neatbilst filtriem" : "Vēl nav neviena līda"}</p>
+              <p className="mt-1 text-sm text-white/50">
                 {leads.length ? "Pamēģini citu filtru vai meklēšanas vārdu." : "Jaunie pieteikumi parādīsies šeit automātiski."}
               </p>
             </div>
