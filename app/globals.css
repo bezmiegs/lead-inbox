@@ -1,29 +1,49 @@
 @import "tailwindcss";
 
-html { background: #fff; }
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-paper: #f8fafc;
+}
 
+html { background: #fff; }
 body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-x: hidden;
   overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
 }
 
 /* iOS zooms into inputs smaller than 16px */
 input, select, textarea { font-size: 16px; }
 
+@layer components {
 .field {
   width: 100%;
-  border: 1px solid #d4d4d4;
-  border-radius: 8px;
+  border: 1px solid rgb(226 232 240);
+  border-radius: 10px;
   padding: 12px 14px;
   background: #fff;
+  color: #020617;
+  transition: border-color .15s, box-shadow .15s;
 }
-.field:focus { outline: 2px solid #171717; outline-offset: 1px; border-color: #171717; }
-.field[aria-invalid="true"] { border-color: #171717; border-width: 2px; }
+.field::placeholder { color: #94a3b8; }
+.field:focus { outline: none; border-color: #0284c7; box-shadow: 0 0 0 3px rgb(2 132 199 / .15); }
+.field[aria-invalid="true"] { border-color: #e11d48; box-shadow: 0 0 0 3px rgb(225 29 72 / .1); }
+}
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  border-radius: 8px; padding: 12px 16px; font-weight: 600;
-  border: 1px solid #171717; background: #171717; color: #fff;
+.live-dot { position: relative; }
+.live-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 999px; background: inherit;
+  animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite;
 }
-.btn:disabled { opacity: .5; }
-.btn-ghost { background: #fff; color: #171717; border-color: #d4d4d4; }
+@keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
