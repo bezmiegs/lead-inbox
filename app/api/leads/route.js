@@ -69,6 +69,8 @@ export async function POST(req) {
   return NextResponse.json({ ok: true, id: saved.id });
 }
 
+const rescoring = new Set();
+
 // Private: the inbox reads all leads, newest first.
 export async function GET() {
   if (!(await isAuthed())) return NextResponse.json({ error: "Nepieciešams PIN" }, { status: 401 });
@@ -78,5 +80,28 @@ export async function GET() {
     .order("created_at", { ascending: false })
     .limit(500);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Safety net: if AI scoring failed earlier (e.g. Gemini was briefly down),
+  // score those leads again in the background when the inbox is open.
+  const cutoff = Date.now() - 90_000;
+  const unscored = data
+    .filter((l) => !l.ai_score && new Date(l.created_at).getTime() < cutoff && !rescoring.has(l.id))
+    .slice(0, 3);
+  if (unscored.length) {
+    unscored.forEach((l) => rescoring.add(l.id));
+    after(async () => {
+      for (const lead of unscored) {
+        try {
+          const ai = await scoreLead(lead);
+          await db().from("leads").update(ai).eq("id", lead.id).is("ai_score", null);
+        } catch (e) {
+          console.error("AI re-scoring failed", lead.id, e);
+        } finally {
+          setTimeout(() => rescoring.delete(lead.id), 60_000);
+        }
+      }
+    });
+  }
+
   return NextResponse.json({ leads: data, now: new Date().toISOString() });
 }
